@@ -1,0 +1,55 @@
+[project]
+name = "python-fastapi-starter"
+version = "0.1.0"
+description = "Feature-first FastAPI starter with async PostgreSQL persistence"
+readme = "README.md"
+authors = [
+    { name = "canberkc", email = "3777461+canberkc@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.17,<2",
+    "asyncpg>=0.31,<1",
+    "fastapi>=0.121,<1",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.12,<3",
+    "sqlalchemy[asyncio]>=2.0.44,<2.1",
+    "uvicorn[standard]>=0.38,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "mypy>=1.19,<3",
+    "pytest>=9,<10",
+    "pytest-asyncio>=1.3,<2",
+    "ruff>=0.14,<1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.14"
+extraPaths = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "migrations"]
